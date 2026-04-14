@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Scent Company — Luxury Olfactory Branding</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400;1,500;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET & BASE ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:#f5ede0;color:#2a1a14;overflow-x:hidden}
+
+/* ─── VARIABLES ─── */
+:root{
+--dark:#070707;
+--cream:#f5ede0;
+--cream2:#ede5d4;
+--brown:#5c2a2a;
+--brown-deep:#3d1a1a;
+--card-brown:#4d2626;
+--gold:#c8a040;
+--gold-light:#d4b060;
+--text-light:rgba(240,225,200,0.85);
+--text-muted:rgba(240,225,200,0.6);
+}
+
+/* ─── SECTION WRAPPER ─── */
+.wrap{
+max-width:860px;
+margin:0 auto;
+padding:0 40px;
+}
+
+/* ══════════════════════════════
+1. HERO
+══════════════════════════════ */
+#hero{
+position:relative;
+height:100vh;
+min-height:640px;
+background:var(--dark);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+#heroCanvas{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+filter:blur(22px);
+opacity:.9;
+}
+.hero-center{
+position:relative;
+z-index:2;
+text-align:center;
+user-select:none;
+}
+.hero-center h1{
+font-family:'Playfair Display',serif;
+font-weight:700;
+font-size:clamp(44px,9vw,96px);
+color:#fff;
+letter-spacing:3px;
+line-height:1;
+}
+.hero-center .tagline{
+font-family:'Playfair Display',serif;
+font-style:italic;
+font-weight:400;
+font-size:clamp(18px,2.8vw,30px);
+color:rgba(255,255,255,.8);
+margin-top:12px;
+letter-spacing:.5px;
+}
+.hero-origin{
+position:absolute;
+bottom:52px;
+left:50%;
+transform:translateX(-50%);
+z-index:2;
+font-family:'Playfair Display',serif;
+font-style:italic;
+font-size:clamp(14px,1.5vw,18px);
+color:rgba(255,255,255,.5);
+letter-spacing:1px;
+white-space:nowrap;
+}
+/* Hero fade-in */
+.hero-center{opacity:0;transform:translateY(28px);animation:heroIn 1.2s .3s cubic-bezier(.22,1,.36,1) forwards}
+.hero-origin{opacity:0;animation:fadeIn 1s 1s forwards}
+@keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ══════════════════════════════
+2. BRANDS
+══════════════════════════════ */
+#brands{
+background:var(--cream);
+padding:88px 0 96px;
+position:relative;
+}
+#brands::before{
+content:'';
+position:absolute;
+inset:0;
+background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(180,130,80,.06) 0%,transparent 70%);
+pointer-events:none;
+}
+.brands-header{
+text-align:center;
+margin-bottom:48px;
+}
+.brands-header .trusted{
+font-family:'Cormorant Garamond',serif;
+font-style:italic;
+font-size:clamp(17px,2vw,22px);
+color:#8a5555;
+display:block;
+margin-bottom:4px;
+}
+.brands-header h2{
+font-family:'Playfair Display',serif;
+font-weight:700;
+font-size:clamp(26px,4vw,44px);
+color:var(--brown-deep);
+letter-spacing:1.5px;
+}
+.brands-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+grid-auto-rows:108px;
+gap:10px;
+}
+.brand-tile{
+border:1px solid rgba(90,50,40,.17);
+border-radius:14px;
+background:rgba(255,255,255,.6);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:16px 14px;
+overflow:hidden;
+cursor:default;
+transition:background .28s,transform .28s,box-shadow .28s;
+position:relative;
+}
+.brand-tile:hover{
+background:rgba(255,255,255,.95);
+transform:translateY(-3px);
+box-shadow:0 10px 32px rgba(60,20,10,.1);
+}
+/* featured 2×2 tile: slightly elevated bg */
+.bt-feat{background:rgba(255,255,255,.72)}
+.bt-logo{
+max-height:38px;
+max-width:72%;
+object-fit:contain;
+mix-blend-mode:multiply;
+filter:grayscale(15%);
+transition:filter .3s,transform .3s;
+display:block;
+flex-shrink:0;
+}
+.bt-feat .bt-logo{max-height:52px;max-width:68%}
+.bt-tall .bt-logo{max-height:44px}
+.brand-tile:hover .bt-logo{filter:grayscale(0%);transform:scale(1.04)}
+/* fallback text — hidden until logo fails */
+.bt-name{
+display:none;
+font-family:'Cormorant Garamond',serif;
+font-size:11.5px;
+font-weight:600;
+letter-spacing:1.6px;
+text-transform:uppercase;
+color:#2a1410;
+text-align:center;
+line-height:1.45;
+}
+/* show fallback when shown explicitly */
+.bt-name.visible{display:block}
+
+/* ══════════════════════════════
+3. SERVICES
+══════════════════════════════ */
+#services{
+background:var(--cream2);
+padding:88px 0 100px;
+}
+.services-header{
+text-align:center;
+margin-bottom:12px;
+}
+.services-header h2{
+font-family:'Playfair Display',serif;
+font-weight:800;
+font-size:clamp(24px,3.5vw,38px);
+color:var(--brown);
+letter-spacing:2px;
+text-transform:uppercase;
+}
+.services-lead{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(17px,1.8vw,21px);
+font-weight:400;
+line-height:1.65;
+color:#4a2a20;
+text-align:center;
+max-width:640px;
+margin:16px auto 52px;
+}
+.services-list{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+.service-card{
+display:grid;
+border-radius:20px;
+overflow:hidden;
+height:200px;
+background:var(--card-brown);
+}
+.service-card.img-left { grid-template-columns:42% 58% }
+.service-card.img-right{ grid-template-columns:58% 42% }
+.service-card.img-right .svc-img { order:2 }
+.service-card.img-right .svc-body{ order:1 }
+
+.svc-img{
+overflow:hidden;
+position:relative;
+}
+.svc-img img{
+width:100%;height:100%;
+object-fit:cover;
+transition:transform .7s ease;
+display:block;
+}
+.service-card:hover .svc-img img{transform:scale(1.06)}
+/* fallback color when image missing */
+.svc-img{background:#2a1a14}
+
+.svc-body{
+padding:28px 32px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+.svc-body h3{
+font-family:'Playfair Display',serif;
+font-weight:700;
+font-size:clamp(18px,2vw,22px);
+color:#e8d5b0;
+margin-bottom:10px;
+line-height:1.2;
+}
+.svc-body p{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(15px,1.5vw,17px);
+line-height:1.65;
+color:rgba(240,220,190,.78);
+}
+
+/* ══════════════════════════════
+4. INDUSTRIES
+══════════════════════════════ */
+#industries{
+background:var(--cream);
+padding:88px 0 96px;
+}
+.industries-header{
+text-align:center;
+margin-bottom:40px;
+}
+.industries-header .over{
+font-family:'Cormorant Garamond',serif;
+font-style:italic;
+font-size:clamp(16px,1.8vw,20px);
+color:#8a5555;
+display:block;
+margin-bottom:4px;
+}
+.industries-header h2{
+font-family:'Playfair Display',serif;
+font-weight:700;
+font-size:clamp(26px,4vw,42px);
+color:var(--brown-deep);
+letter-spacing:1.5px;
+text-transform:uppercase;
+}
+.industries-grid{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+grid-template-rows:260px 180px 260px;
+grid-template-areas:
+"retail retail highrise"
+"rest resid highrise"
+"events hosp hosp";
+gap:8px;
+border-radius:18px;
+overflow:hidden;
+margin-bottom:36px;
+}
+.ind-cell{
+position:relative;
+overflow:hidden;
+background:#2a1a14;
+}
+.ind-cell img{
+width:100%;height:100%;
+object-fit:cover;
+display:block;
+transition:transform .6s ease;
+}
+.ind-cell:hover img{transform:scale(1.06)}
+.ind-label{
+position:absolute;
+bottom:0;left:0;right:0;
+padding:32px 14px 12px;
+background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 100%);
+font-size:11px;
+font-weight:700;
+letter-spacing:2.5px;
+color:#fff;
+text-transform:uppercase;
+}
+.ind-cell.retail {grid-area:retail}
+.ind-cell.highrise {grid-area:highrise}
+.ind-cell.rest {grid-area:rest}
+.ind-cell.resid {grid-area:resid}
+.ind-cell.events {grid-area:events}
+.ind-cell.hosp {grid-area:hosp}
+
+.ind-stat{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(17px,1.8vw,20px);
+line-height:1.7;
+text-align:center;
+color:#3a1e18;
+max-width:620px;
+margin:0 auto;
+}
+.ind-stat strong{color:var(--brown)}
+
+/* ══════════════════════════════
+5. CRAFTSMANSHIP
+══════════════════════════════ */
+#craft{
+background:var(--cream2);
+padding:88px 0 0;
+}
+.craft-title{
+font-family:'Playfair Display',serif;
+font-size:clamp(26px,4vw,46px);
+line-height:1.2;
+color:var(--brown-deep);
+text-align:center;
+margin-bottom:28px;
+}
+.craft-title em{font-style:italic;font-weight:400}
+.craft-title strong{font-weight:700}
+
+.craft-p{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(16px,1.7vw,19px);
+line-height:1.75;
+color:#3a1e14;
+text-align:center;
+max-width:680px;
+margin:0 auto 36px;
+}
+.craft-p strong{font-weight:600;color:#2a1208}
+
+.craft-img-wrap{
+width:100%;
+max-width:500px;
+margin:0 auto 36px;
+border-radius:14px;
+overflow:hidden;
+aspect-ratio:1/1;
+background:#2a1a0e;
+}
+.craft-img-wrap img{
+width:100%;height:100%;
+object-fit:cover;
+display:block;
+transition:transform .7s ease;
+}
+.craft-img-wrap:hover img{transform:scale(1.04)}
+
+/* Badges row */
+.craft-badges{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+border-top:1px solid rgba(160,110,30,.25);
+margin-top:8px;
+}
+.craft-badge{
+padding:18px 12px;
+text-align:center;
+font-family:'Montserrat',sans-serif;
+font-size:10px;
+font-weight:700;
+letter-spacing:1.8px;
+text-transform:uppercase;
+color:#5a3a10;
+line-height:1.5;
+background:rgba(200,160,40,.12);
+border-right:1px solid rgba(160,110,30,.2);
+border-bottom:none;
+}
+.craft-badge:last-child{border-right:none}
+
+/* ══════════════════════════════
+6. CTA
+══════════════════════════════ */
+#cta{
+position:relative;
+min-height:100vh;
+background:var(--dark);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+#ctaCanvas{
+position:absolute;
+inset:0;
+width:100%;height:100%;
+filter:blur(22px);
+opacity:.85;
+}
+.cta-content{
+position:relative;
+z-index:2;
+text-align:center;
+padding:60px 40px;
+max-width:760px;
+}
+.cta-content h2{
+font-family:'Playfair Display',serif;
+font-weight:700;
+font-size:clamp(26px,4.5vw,52px);
+color:#fff;
+line-height:1.2;
+letter-spacing:.5px;
+margin-bottom:60px;
+}
+.contact-list{
+display:flex;
+flex-direction:column;
+gap:28px;
+align-items:flex-start;
+width:fit-content;
+margin:0 auto;
+}
+.contact-item{
+display:flex;
+align-items:center;
+gap:20px;
+cursor:pointer;
+}
+.contact-icon{
+width:50px;height:50px;
+flex-shrink:0;
+border:1.5px solid rgba(255,255,255,.45);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:border-color .3s,background .3s;
+}
+.contact-item:hover .contact-icon{
+border-color:rgba(255,255,255,.8);
+background:rgba(255,255,255,.08);
+}
+.contact-icon svg{
+width:20px;height:20px;
+fill:none;
+stroke:#fff;
+stroke-width:1.5;
+stroke-linecap:round;
+stroke-linejoin:round;
+}
+.contact-text{
+font-family:'Playfair Display',serif;
+font-style:italic;
+font-size:clamp(17px,2vw,22px);
+color:rgba(255,255,255,.8);
+transition:color .3s;
+}
+.contact-item:hover .contact-text{color:#fff}
+
+/* ══════════════════════════════
+SCROLL REVEAL
+══════════════════════════════ */
+.sr{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease}
+.sr.up{transform:translateY(36px)}
+.sr.left{transform:translateX(-36px)}
+.sr.right{transform:translateX(36px)}
+.sr.vis{opacity:1!important;transform:none!important}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.d4{transition-delay:.32s}.d5{transition-delay:.40s}.d6{transition-delay:.48s}
+.d7{transition-delay:.56s}.d8{transition-delay:.64s}.d9{transition-delay:.72s}
+.d10{transition-delay:.80s}.d11{transition-delay:.88s}.d12{transition-delay:.96s}
+.d13{transition-delay:1.04s}.d14{transition-delay:1.12s}.d15{transition-delay:1.20s}
+.d16{transition-delay:1.28s}.d17{transition-delay:1.36s}.d18{transition-delay:1.44s}
+.d19{transition-delay:1.52s}.d20{transition-delay:1.60s}.d21{transition-delay:1.68s}
+.d22{transition-delay:1.76s}.d23{transition-delay:1.84s}.d24{transition-delay:1.92s}
+
+</style>
+</head>
+<body>
+
+<!-- ══ 1. HERO ══ -->
+<section id="hero">
+<canvas id="heroCanvas"></canvas>
+<div class="hero-center">
+<h1>SCENT COMPANY</h1>
+<p class="tagline">Luxury olfactory branding</p>
+</div>
+<p class="hero-origin">designed in Italy</p>
+</section>
+
+<!-- ══ 2. BRANDS ══ -->
+<section id="brands">
+<div class="wrap">
+<div class="brands-header sr up">
+<span class="trusted">trusted by the</span>
+<h2>MOST ICONIC BRANDS</h2>
+</div>
+<div class="brands-grid">
+
+<!-- ── ROWS 1–2 : Ritz featured (2×2) · Moncler tall pill · Gucci · Golden Goose -->
+<div class="brand-tile bt-feat sr up d1"
+style="grid-column:1/3;grid-row:1/3;border-radius:22px;">
+<img class="bt-logo" src="https://logo.clearbit.com/ritzcarlton.com?size=120" alt="The Ritz-Carlton"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">The Ritz-Carlton</span>
+</div>
+
+<div class="brand-tile bt-tall sr up d2"
+style="grid-column:3;grid-row:1/3;border-radius:999px;">
+<img class="bt-logo" src="https://logo.clearbit.com/moncler.com?size=90" alt="Moncler"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Moncler</span>
+</div>
+
+<div class="brand-tile sr up d3"
+style="grid-column:4;grid-row:1;border-radius:14px;">
+<img class="bt-logo" src="https://logo.clearbit.com/gucci.com?size=80" alt="Gucci"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Gucci</span>
+</div>
+
+<div class="brand-tile sr up d4"
+style="grid-column:4;grid-row:2;border-radius:999px;">
+<img class="bt-logo" src="https://logo.clearbit.com/goldengoose.com?size=80" alt="Golden Goose"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Golden Goose</span>
+</div>
+
+<!-- ── ROWS 3–4 : Four Seasons featured (2×2) · Prada wide pill · D&G wide -->
+<div class="brand-tile bt-feat sr up d5"
+style="grid-column:1/3;grid-row:3/5;border-radius:22px;">
+<img class="bt-logo" src="https://logo.clearbit.com/fourseasons.com?size=120" alt="Four Seasons"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Four Seasons</span>
+</div>
+
+<div class="brand-tile sr up d6"
+style="grid-column:3/5;grid-row:3;border-radius:999px;">
+<img class="bt-logo" src="https://logo.clearbit.com/prada.com?size=80" alt="Prada"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Prada</span>
+</div>
+
+<div class="brand-tile sr up d7"
+style="grid-column:3/5;grid-row:4;border-radius:16px;">
+<img class="bt-logo" src="https://logo.clearbit.com/dolcegabbana.com?size=80" alt="Dolce &amp; Gabbana"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Dolce &amp; Gabbana</span>
+</div>
+
+<!-- ── ROW 5 : Mulberry · Armani wide · Six Senses -->
+<div class="brand-tile sr up d8"
+style="grid-column:1;grid-row:5;border-radius:14px;">
+<img class="bt-logo" src="https://logo.clearbit.com/mulberry.com?size=80" alt="Mulberry"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Mulberry</span>
+</div>
+
+<div class="brand-tile sr up d9"
+style="grid-column:2/4;grid-row:5;border-radius:14px;">
+<img class="bt-logo" src="https://logo.clearbit.com/armani.com?size=80" alt="Armani Residences"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Armani Residences</span>
+</div>
+
+<div class="brand-tile sr up d10"
+style="grid-column:4;grid-row:5;border-radius:14px;">
+<img class="bt-logo" src="https://logo.clearbit.com/sixsenses.com?size=80" alt="Six Senses"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Six Senses</span>
+</div>
+
+<!-- ── ROW 6 : Balmain wide pill · Louis Hotels · B&B Italia -->
+<div class="brand-tile sr up d11"
+style="grid-column:1/3;grid-row:6;border-radius:999px;">
+<img class="bt-logo" src="https://logo.clearbit.com/balmain.com?size=80" alt="Balmain Paris"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Balmain Paris</span>
+</div>
+
+<div class="brand-tile sr up d12"
+style="grid-column:3;grid-row:6;border-radius:14px;">
+<img class="bt-logo" src="https://logo.clearbit.com/louishotels.com?size=80" alt="Louis Hotels"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Louis Hotels</span>
+</div>
+
+<div class="brand-tile sr up d13"
+style="grid-column:4;grid-row:6;border-radius:14px;">
+<img class="bt-logo" src="https://logo.clearbit.com/bebitalia.com?size=80" alt="B&amp;B Italia"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">B&amp;B Italia</span>
+</div>
+
+<!-- ── ROWS 7–8 : Porsche tall pill · Lamborghini wide · JW Marriott · AmEx wide pill · Poliform pill -->
+<div class="brand-tile bt-tall sr up d14"
+style="grid-column:1;grid-row:7/9;border-radius:999px;">
+<img class="bt-logo" src="https://logo.clearbit.com/porsche.com?size=90" alt="Porsche"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Porsche</span>
+</div>
+
+<div class="brand-tile sr up d15"
+style="grid-column:2/4;grid-row:7;border-radius:16px;">
+<img class="bt-logo" src="https://logo.clearbit.com/lamborghini.com?size=80" alt="Lamborghini"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Lamborghini</span>
+</div>
+
+<div class="brand-tile sr up d16"
+style="grid-column:4;grid-row:7;border-radius:14px;">
+<img class="bt-logo" src="https://logo.clearbit.com/marriott.com?size=80" alt="JW Marriott"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">JW Marriott</span>
+</div>
+
+<div class="brand-tile sr up d17"
+style="grid-column:2/4;grid-row:8;border-radius:999px;">
+<img class="bt-logo" src="https://logo.clearbit.com/americanexpress.com?size=80" alt="American Express"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">American Express</span>
+</div>
+
+<div class="brand-tile sr up d18"
+style="grid-column:4;grid-row:8;border-radius:999px;">
+<img class="bt-logo" src="https://logo.clearbit.com/poliform.it?size=80" alt="Poliform"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Poliform</span>
+</div>
+
+<!-- ── ROW 9 : Luxury Living wide · Zuma pill · artefacto -->
+<div class="brand-tile sr up d19"
+style="grid-column:1/3;grid-row:9;border-radius:16px;">
+<img class="bt-logo" src="https://logo.clearbit.com/luxurylivinggroup.com?size=80" alt="Luxury Living Group"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Luxury Living Group</span>
+</div>
+
+<div class="brand-tile sr up d20"
+style="grid-column:3;grid-row:9;border-radius:999px;">
+<img class="bt-logo" src="https://logo.clearbit.com/zumarestaurant.com?size=80" alt="Zuma"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Zuma</span>
+</div>
+
+<div class="brand-tile sr up d21"
+style="grid-column:4;grid-row:9;border-radius:14px;">
+<img class="bt-logo" src="https://logo.clearbit.com/artefacto.com.br?size=80" alt="artefacto"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">artefacto</span>
+</div>
+
+<!-- ── ROW 10 : Mr C wide · Palácio Tangará · Bao & Friends -->
+<div class="brand-tile sr up d22"
+style="grid-column:1/3;grid-row:10;border-radius:16px;">
+<img class="bt-logo" src="https://logo.clearbit.com/mrcresidences.com?size=80" alt="Mr C Residences"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Mr C Residences</span>
+</div>
+
+<div class="brand-tile sr up d23"
+style="grid-column:3;grid-row:10;border-radius:14px;">
+<img class="bt-logo" src="https://logo.clearbit.com/palaciotangara.com.br?size=80" alt="Palácio Tangará"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Palácio Tangará</span>
+</div>
+
+<div class="brand-tile sr up d24"
+style="grid-column:4;grid-row:10;border-radius:999px;">
+<img class="bt-logo" src="https://logo.clearbit.com/bao.com?size=80" alt="Bao &amp; Friends"
+onerror="this.style.display='none';this.nextElementSibling.classList.add('visible')">
+<span class="bt-name">Bao &amp; Friends</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ══ 3. SERVICES ══ -->
+<section id="services">
+<div class="wrap">
+<div class="services-header sr up">
+<h2>Our Services</h2>
+</div>
+<p class="services-lead sr up">We combine Italian craftsmanship, innovative technology, and a passion for storytelling to create scenting solutions that elevate business environments.</p>
+
+<div class="services-list">
+
+<!-- Card 1: image left -->
+<div class="service-card img-left sr up">
+<div class="svc-img">
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80&fit=crop" alt="Olfactory logo" onerror="this.style.display='none'"/>
+</div>
+<div class="svc-body">
+<h3>Your olfactory logo</h3>
+<p>We create olfactory logos that make your brand unique and memorable, conveying the brand identity, history and personality.</p>
+</div>
+</div>
+
+<!-- Card 2: image right -->
+<div class="service-card img-right sr up">
+<div class="svc-body">
+<h3>Scent diffusion</h3>
+<p>Your scent is evenly distributed throughout your spaces via remote-controlled diffusers integrated into the air conditioning.</p>
+</div>
+<div class="svc-img">
+<img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80&fit=crop" alt="Scent diffusion" onerror="this.style.display='none'"/>
+</div>
+</div>
+
+<!-- Card 3: image left -->
+<div class="service-card img-left sr up">
+<div class="svc-img">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&fit=crop" alt="Full service" onerror="this.style.display='none'"/>
+</div>
+<div class="svc-body">
+<h3>Full service</h3>
+<p>We offer an all-inclusive aromatization service. This means you pay a monthly fee, with no hidden fees, hassle free.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ══ 4. INDUSTRIES ══ -->
+<section id="industries">
+<div class="wrap">
+<div class="industries-header sr up">
+<span class="over">over 20 years serving</span>
+<h2>Key Industries</h2>
+</div>
+
+<div class="industries-grid sr up">
+<div class="ind-cell retail">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80&fit=crop" alt="Retail" onerror="this.style.display='none'"/>
+<span class="ind-label">Retail</span>
+</div>
+<div class="ind-cell highrise">
+<img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80&fit=crop" alt="High Rise" onerror="this.style.display='none'"/>
+<span class="ind-label">High Rise</span>
+</div>
+<div class="ind-cell rest">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80&fit=crop" alt="Restaurants" onerror="this.style.display='none'"/>
+<span class="ind-label">Restaurants</span>
+</div>
+<div class="ind-cell resid">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80&fit=crop" alt="Residential" onerror="this.style.display='none'"/>
+<span class="ind-label">Residencial</span>
+</div>
+<div class="ind-cell events">
+<img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80&fit=crop" alt="Events" onerror="this.style.display='none'"/>
+<span class="ind-label">Events</span>
+</div>
+<div class="ind-cell hosp">
+<img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80&fit=crop" alt="Hospitality" onerror="this.style.display='none'"/>
+<span class="ind-label">Hospitality</span>
+</div>
+</div>
+
+<p class="ind-stat sr up">
+We have over <strong>5000 diffusers</strong> scenting 48 different industries across a global network of <strong>58 countries</strong>.
+</p>
+</div>
+</section>
+
+<!-- ══ 5. CRAFTSMANSHIP ══ -->
+<section id="craft">
+<div class="wrap">
+<h2 class="craft-title sr up">
+<em>Italian</em> craftsmanship,<br><strong>Global vision</strong>
+</h2>
+
+<p class="craft-p sr up">
+Born in Italy, Scent Company was founded on a simple belief: that scent is not just fragrance, but a <strong>language of memory, emotion, and identity</strong>. Drawing from the rich tradition of Italian perfumery, we set out to bring artisanal fragrance design to the world of brand experience.
+</p>
+
+<div class="craft-img-wrap sr up">
+<img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=700&q=80&fit=crop" alt="Natural ingredients" onerror="this.style.display='none'"/>
+</div>
+
+<p class="craft-p sr up">
+Our fragrances are crafted <strong>exclusively in Italy</strong> using the highest-quality raw materials and exclusive blends. Each scent is developed in close collaboration with our perfumers to match a brand's spirit, tone, and audience — with IFRA-compliant, cruelty-free ingredients.
+</p>
+</div>
+
+<!-- Badges flush to bottom -->
+<div class="craft-badges sr up">
+<div class="craft-badge">Only Natural<br>Ingredients</div>
+<div class="craft-badge">Pet<br>Friendly</div>
+<div class="craft-badge">Eco<br>Friendly</div>
+<div class="craft-badge">Sustainable</div>
+</div>
+</section>
+
+<!-- ══ 6. CTA ══ -->
+<section id="cta">
+<canvas id="ctaCanvas"></canvas>
+<div class="cta-content">
+<h2>START YOUR OLFACTORY<br>BRANDING PROJECT TODAY</h2>
+
+<div class="contact-list">
+
+<div class="contact-item">
+<div class="contact-icon">
+<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+</div>
+<span class="contact-text">b.alves@scentcompanyusa.com</span>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">
+<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+</div>
+<span class="contact-text">786 448-0395</span>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+</div>
+<span class="contact-text">scentcompanyusa.com</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<script>
+/* ─────────────────────────────────────────────
+SMOKE CANVAS ANIMATION
+Fluid tendrils using slowly oscillating bezier
+paths + CSS blur = convincing smoke effect
+───────────────────────────────────────────── */
+function buildSmoke(id) {
+const canvas = document.getElementById(id);
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+
+function resize() {
+const p = canvas.parentElement;
+const r = p.getBoundingClientRect();
+canvas.width = Math.round(r.width) || p.offsetWidth || window.innerWidth;
+canvas.height = Math.round(r.height) || p.offsetHeight || window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); });
+
+// Each tendril: basePoints as [xFrac, yFrac], oscillation params
+const defs = [
+// ── Left teal
+{ c:[22,152,172], pts:[[.03,.0],[.06,.18],[.04,.38],[.08,.58],[.05,.78],[.07,1.0]], w:52, op:.58 },
+{ c:[14,132,152], pts:[[.11,.0],[.09,.20],[.13,.42],[.10,.62],[.14,.82],[.11,1.0]], w:34, op:.42 },
+{ c:[30,162,182], pts:[[.00,.15],[.05,.32],[.03,.52],[.08,.72],[.04,.90]], w:64, op:.30 },
+{ c:[18,140,160], pts:[[.16,.0],[.12,.22],[.17,.45],[.13,.65],[.15,.85]], w:28, op:.50 },
+// ── Right amber
+{ c:[198,118,28], pts:[[.97,.0],[.93,.18],[.90,.40],[.94,.60],[.91,.80],[.95,1.0]], w:56, op:.56 },
+{ c:[212,132,38], pts:[[.87,.05],[.91,.25],[.88,.48],[.93,.68],[.89,.88]], w:38, op:.42 },
+{ c:[182,102,18], pts:[[.99,.12],[.95,.30],[.97,.52],[.92,.72],[.96,.92]], w:68, op:.28 },
+{ c:[205,125,32], pts:[[.83,.0],[.88,.22],[.85,.45],[.90,.68],[.86,.90]], w:30, op:.46 },
+// ── Bottom centre wisps
+{ c:[198,118,28], pts:[[.42,1.0],[.40,.85],[.44,.70],[.41,.60]], w:70, op:.18 },
+{ c:[22,152,172], pts:[[.58,1.0],[.60,.85],[.56,.70],[.59,.60]], w:55, op:.16 },
+{ c:[198,118,28], pts:[[.50,1.0],[.48,.80],[.52,.65],[.49,.52]], w:40, op:.14 },
+].map((d, i) => ({
+...d,
+phases: d.pts.map(()=> Math.random() * Math.PI * 2),
+amps: d.pts.map(()=> 18 + Math.random() * 38),
+}));
+
+let t = 0;
+
+(function draw() {
+const W = canvas.width, H = canvas.height;
+ctx.clearRect(0, 0, W, H);
+
+defs.forEach(def => {
+const pts = def.pts.map((bp, j) => ({
+x: bp[0]*W + Math.sin(t*.75 + def.phases[j]) * def.amps[j],
+y: bp[1]*H + Math.cos(t*.55 + def.phases[j]*1.4) * def.amps[j]*.28,
+}));
+
+if (pts.length < 2) return;
+
+ctx.beginPath();
+ctx.moveTo(pts[0].x, pts[0].y);
+for (let j = 1; j < pts.length - 1; j++) {
+const mx = (pts[j].x + pts[j+1].x) * .5;
+const my = (pts[j].y + pts[j+1].y) * .5;
+ctx.quadraticCurveTo(pts[j].x, pts[j].y, mx, my);
+}
+ctx.lineTo(pts[pts.length-1].x, pts[pts.length-1].y);
+
+const [r,g,b] = def.c;
+ctx.strokeStyle = `rgba(${r},${g},${b},${def.op})`;
+ctx.lineWidth = def.w;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.stroke();
+});
+
+t += .007;
+requestAnimationFrame(draw);
+})();
+}
+
+// Defer until after first paint so parent dimensions are computed
+requestAnimationFrame(() => {
+buildSmoke('heroCanvas');
+buildSmoke('ctaCanvas');
+});
+
+/* ─────────────────────────────────────────────
+SCROLL REVEAL — IntersectionObserver
+───────────────────────────────────────────── */
+const io = new IntersectionObserver((entries) => {
+entries.forEach(e => {
+if (e.isIntersecting) {
+e.target.classList.add('vis');
+io.unobserve(e.target);
+}
+});
+}, { threshold: 0.10, rootMargin:'0px 0px -48px 0px' });
+
+document.querySelectorAll('.sr').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
